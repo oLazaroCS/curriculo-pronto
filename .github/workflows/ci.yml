@@ -1,0 +1,47 @@
+name: Verificações
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Qualidade e build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Baixar código
+        uses: actions/checkout@v6
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Auditar dependências de produção
+        run: npm audit --omit=dev
+
+      - name: Verificar TypeScript
+        run: npm run typecheck
+
+      - name: Verificar ESLint
+        run: npm run lint
+
+      - name: Executar testes
+        run: npm test
+
+      - name: Verificar formatação
+        run: npm run format:check
+
+      - name: Gerar build de produção
+        run: npm run build
