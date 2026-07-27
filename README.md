@@ -5,6 +5,12 @@ desenhado para permitir que pessoas sem conhecimento de design escolham um model
 preencham seus dados por etapas, acompanhem uma prévia e gerem um PDF A4 com texto
 selecionável e links clicáveis.
 
+## Acesso online
+
+Use a aplicação diretamente em:
+
+**https://olazarocs.github.io/curriculo-pronto/**
+
 ## Estado atual
 
 O fluxo principal está implementado de ponta a ponta:
@@ -96,6 +102,18 @@ na Vercel.
 A versão do Node.js está fixada em `24.x` no `package.json`. A Vercel detecta o
 `package-lock.json`, instala as dependências com npm e executa `npm run build`
 automaticamente.
+
+## Publicação no GitHub Pages
+
+O workflow `.github/workflows/pages.yml` gera uma exportação estática com o prefixo
+`/curriculo-pronto` e publica o conteúdo automaticamente após cada envio para a
+branch `main`.
+
+O site publicado fica disponível em:
+
+```text
+https://olazarocs.github.io/curriculo-pronto/
+```
 
 ## Estrutura
 
